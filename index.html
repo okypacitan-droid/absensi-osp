@@ -15,7 +15,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--deep);color:#fff;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
 button,input,select{font:inherit}
-.wrap{display:grid;grid-template-columns:1fr 340px;height:100vh}
+.wrap{display:grid;grid-template-columns:1fr 340px;height:100vh;height:100dvh}
 @media(max-width:900px),(orientation:portrait){.wrap{grid-template-columns:1fr;grid-template-rows:1fr 230px}}
 /* kamera */
 .cam{position:relative;overflow:hidden;background:#000}
@@ -34,7 +34,7 @@ canvas#ov{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);
 .frame.ok{border-color:#34d399;border-style:solid}
 .status{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);padding:14px 26px;border-radius:99px;background:rgba(6,43,41,.85);backdrop-filter:blur(6px);font-weight:800;font-size:18px;white-space:nowrap;border:1px solid rgba(255,255,255,.15)}
 .status i{margin-right:8px;color:var(--gold)}
-.gear{position:absolute;left:18px;bottom:18px;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;opacity:.55}
+.gear{position:absolute;left:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;opacity:.8}
 /* panel kanan */
 .side{background:linear-gradient(180deg,#0b4a45,#062b29);padding:20px 18px;overflow:auto;border-left:1px solid rgba(255,255,255,.08)}
 .side h3{margin:0;font-size:15px;letter-spacing:.06em}
@@ -228,7 +228,7 @@ function tampil(){$('hasil').classList.add('on');setTimeout(function(){$('hasil'
 
 /* ---------- pengaturan ---------- */
 function bukaSet(pesan){$('sApi').value=C.api;$('sKunci').value=C.kunci;$('sErr').textContent=pesan||'';$('mSet').classList.add('on');}
-$('gear').onclick=function(){bukaSet();};
+$('gear').onclick=function(){bukaSet();};$('logo').style.cursor='pointer';$('logo').onclick=function(){bukaSet();};
 $('sTutup').onclick=function(){$('mSet').classList.remove('on');};
 $('sSimpan').onclick=function(){
   var a=$('sApi').value.trim(),k=$('sKunci').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(a)){$('sErr').textContent='URL harus diakhiri /exec';return;}
