@@ -216,8 +216,8 @@ function kirimAbsen(no,jarak){
   api({aksi:'absen',no:no,kecocokan:Math.round((1-jarak)*100)}).then(function(r){
     var j=r.jenis==='MASUK'?'masuk':r.jenis==='PULANG'?'pulang':'sudah',tl=/TERLAMBAT|CEPAT/.test(r.status||'');
     $('kartu').className='kartu '+j;
-    $('kartu').innerHTML='<div class="ik"><i class="fa-solid '+(j==='masuk'?'fa-right-to-bracket':j==='pulang'?'fa-house':'fa-circle-info')+'"></i></div><h2>'+esc(r.nama)+'</h2><div class="jm">'+esc(r.jam||'')+'</div><p>'+esc(r.jenis==='MASUK'?'Absen MASUK berhasil':r.jenis==='PULANG'?'Absen PULANG berhasil':r.pesan)+'</p>'+(r.status?'<span class="st'+(tl?' tl':'')+'">'+esc(r.status)+'</span>':'');
-    tampil();bunyi(true);ucap(r.jenis==='MASUK'?(new Date().getHours()<11?'Selamat pagi ':'Halo ')+r.nama:r.jenis==='PULANG'?'Terima kasih '+r.nama+', hati hati di jalan':r.nama+', sudah tercatat');
+    $('kartu').innerHTML='<div class="ik"><i class="fa-solid '+(j==='masuk'?'fa-right-to-bracket':j==='pulang'?'fa-house':'fa-circle-info')+'"></i></div><h2>'+esc(r.nama)+'</h2><div class="jm">'+esc(r.jam||'')+'</div><p>'+esc(r.jenis==='MASUK'?'Selamat '+r.nama+' sudah hadir, semangat kerjanya! 💪':r.jenis==='PULANG'?'Absen PULANG berhasil':r.pesan)+'</p>'+(r.status?'<span class="st'+(tl?' tl':'')+'">'+esc(r.status)+'</span>':'');
+    tampil();bunyi(true);ucap(r.jenis==='MASUK'?'Selamat '+r.nama+' sudah hadir, semangat kerjanya. OSP Konveksi, jos jos jos!':r.jenis==='PULANG'?'Terima kasih '+r.nama+', hati hati di jalan':r.nama+', sudah tercatat');
     muatHariIni();
   }).catch(function(e){
     $('kartu').className='kartu gagal';$('kartu').innerHTML='<div class="ik"><i class="fa-solid fa-triangle-exclamation"></i></div><h2>Gagal menyimpan</h2><p>'+esc(e.message||'Periksa internet')+'</p>';
